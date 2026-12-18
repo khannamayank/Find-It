@@ -32,6 +32,7 @@ Then open http://localhost:3000
 ## Files
 - `server.js` - Express static server + WebSocket room server
 - `public/index.html`, `style.css`, `game.js` - the game
+- `public/sound.js` - sound effects (Web Audio, no audio files; 🔊 button mutes)
 
 ## Invite link
 In the lobby press **Copy invite link** and send it to your friend. Opening the link joins the
