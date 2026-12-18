@@ -1,0 +1,9 @@
+{
+  "name": "find-it-game",
+  "version": "1.0.0",
+  "description": "Find It! - spot-the-object game with solo and room-code multiplayer",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2", "ws": "^8.17.0" },
+  "license": "MIT"
+}

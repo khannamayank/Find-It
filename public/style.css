@@ -1,0 +1,46 @@
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1d1b2e;--mute:#6b6880;--acc:#6c4cf5;--acc2:#ff6b8a;--ok:#1fa971;--bad:#e5484d;--line:#e2def5}
+@media (prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1f1c30;--ink:#f1eeff;--mute:#9b97b5;--acc:#8e75ff;--line:#34304d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:600px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:8px 0 4px;text-align:center}
+.sub{color:var(--mute);text-align:center;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+button{-webkit-tap-highlight-color:transparent;min-height:48px;font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:#fff;font-weight:600;width:100%;margin-top:8px}
+button.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+label{font-size:.85rem;color:var(--mute)}
+.hide{display:none!important}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .1s linear}
+.target{text-align:center;padding:10px}
+.target b{display:block;font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.target span{font-size:4rem;line-height:1.1}
+.grid{position:relative;height:min(135vw,620px);height:clamp(340px,calc(100dvh - 300px),640px);touch-action:manipulation;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cell{position:absolute;background:transparent;border:0;border-radius:50%;cursor:pointer;padding:0;margin:0;width:auto;line-height:1;color:var(--ink)}
+.cell.ok{background:var(--ok)}
+.cell.bad{background:var(--bad)}
+.cell.rev{outline:3px solid var(--ok)}
+.pl{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line)}
+.pl:last-child{border:0}
+.code{font-size:2.4rem;letter-spacing:.3em;text-align:center;font-weight:800;color:var(--acc)}
+.big{font-size:3rem;text-align:center;font-weight:800}
+.msg{color:var(--bad);font-size:.9rem;min-height:1.2em;margin:6px 0 0}
+.toast{text-align:center;font-weight:700;min-height:1.4em;margin:6px 0}
+
+button:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.warn{background:#fff3cd;color:#664d03;border:2px solid #ffda6a;border-radius:12px;padding:12px;text-align:center;font-weight:700;margin-top:10px}
+@media (prefers-color-scheme:dark){.warn{background:#3a3000;color:#ffe08a;border-color:#7a6500}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .card{max-width:480px;width:100%;max-height:90vh;overflow:auto;margin:0}
+.rules{padding-left:20px;margin:6px 0 14px;line-height:1.5}
+.rr{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:min(92vw,460px);text-align:center;padding:22px 16px;border-radius:20px;color:#fff;z-index:20;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:pop .25s}
+.rr.win{background:var(--ok)}.rr.lose{background:var(--bad)}.rr.draw{background:#6b6880}
+#rt{font-size:clamp(1.6rem,8vw,2.4rem);font-weight:800;line-height:1.15}
+#rs{font-size:1.1rem;margin-top:6px;font-weight:600}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.7);opacity:0}}
+.big.win{color:var(--ok)}.big.lose{color:var(--bad)}
+.big{font-size:clamp(2rem,10vw,3rem)}
+@media (max-width:420px){main{padding:10px}h1{font-size:1.6rem}.card{padding:12px}.code{font-size:2rem}.target span{font-size:3rem}}
+@media (max-height:520px) and (orientation:landscape){.target span{font-size:2.2rem}.grid{height:calc(100dvh - 170px)}.rr{top:50%}}

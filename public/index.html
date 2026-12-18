@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find It! - Spot the Odd Object</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>🔍 Find It!</h1>
+  <p class="sub">Spot the target in the crowd. Fast.</p>
+
+  <section id="menu">
+    <div class="card">
+      <label for="nm">Your name</label>
+      <input id="nm" maxlength="14" autocomplete="off">
+      <button id="solo">▶ Play solo</button>
+    </div>
+    <div class="card">
+      <b>Play with a friend</b>
+      <button id="host">Create a room</button>
+      <label for="cd" style="display:block;margin-top:12px">…or enter a room code</label>
+      <input id="cd" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off">
+      <button id="join" class="alt">Join room</button>
+      <p class="msg" id="mm"></p>
+    </div>
+    <button class="alt" data-how>How to play ❓</button>
+  </section>
+
+  <section id="lobby" class="hide">
+    <div class="card">
+      <label>Room code - share it with your friend</label>
+      <div class="code" id="lc"></div>
+      <button id="copy">🔗 Copy invite link</button>
+      <p class="sub" id="ll" style="margin:8px 0 0;font-size:.8rem;word-break:break-all"></p>
+      <div id="lp" style="margin-top:10px"></div>
+      <div class="warn hide" id="lw">⚠️ Waiting for another player…<br><small>A game needs at least 2 players. Share the room code above with your friend.</small></div>
+      <p class="sub" id="lm" style="margin:12px 0 0"></p>
+      <button id="start">Start game</button>
+      <button id="leave" class="alt">Leave room</button>
+      <button class="alt" data-how>How to play ❓</button>
+    </div>
+  </section>
+
+  <section id="game" class="hide">
+    <div class="hud"><span id="hr"></span><span id="ht"></span><span id="hs"></span></div>
+    <div class="bar"><i id="tb"></i></div>
+    <div class="card target"><b>Find this</b><span id="tg"></span></div>
+    <div class="toast" id="ts"></div>
+    <div class="grid" id="gr"></div>
+    <div class="rr hide" id="rr"><div id="rt"></div><div id="rs"></div></div>
+    <div class="card hide" id="sb" style="margin-top:12px"></div>
+  </section>
+
+  <section id="end" class="hide">
+    <div class="card">
+      <div class="big" id="es"></div>
+      <p class="sub" id="ed"></p>
+      <div id="eb"></div>
+      <button id="again">Play again</button>
+      <button id="home" class="alt">Main menu</button>
+    </div>
+  </section>
+</main>
+<div class="modal hide" id="how">
+  <div class="card">
+    <h2 style="margin:0 0 8px">How to play</h2>
+    <ol class="rules">
+      <li>A <b>target emoji</b> is shown at the top.</li>
+      <li>Find the <b>exact same</b> emoji hidden among look-alikes scattered on the board, then tap it.</li>
+      <li>Faster is better: <b>50 points + up to 100 speed bonus</b>. You have 15 seconds per round.</li>
+      <li>Wrong tap = <b>−15 points</b>.</li>
+      <li>A game has <b>8 rounds</b> and each one gets harder.</li>
+    </ol>
+    <b>With a friend</b>
+    <ol class="rules">
+      <li>One player taps <b>Create a room</b> and shares the 5-letter code.</li>
+      <li>The friend enters the code and taps <b>Join room</b>.</li>
+      <li>The host taps <b>Start</b> (needs 2+ players in the room).</li>
+      <li>It's a race: the <b>first to find it wins the round</b> and gets the points. The round ends for everyone and the next one starts.</li>
+      <li>The highest score after 8 rounds wins the game. 🏆</li>
+    </ol>
+    <button id="hclose">Got it!</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
